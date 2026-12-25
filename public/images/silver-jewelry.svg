@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="silk" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FAF4EA"/>
+      <stop offset="100%" stop-color="#E5D8C5"/>
+    </radialGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7FAFC"/>
+      <stop offset="50%" stop-color="#B8C2CC"/>
+      <stop offset="100%" stop-color="#7B8794"/>
+    </linearGradient>
+    <radialGradient id="amber" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFD07B"/>
+      <stop offset="65%" stop-color="#C86D1F"/>
+      <stop offset="100%" stop-color="#7D3B08"/>
+    </radialGradient>
+    <radialGradient id="coral" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F17C67"/>
+      <stop offset="100%" stop-color="#A82A1E"/>
+    </radialGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#3E2A1A" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#silk)"/>
+  <g filter="url(#drop)">
+    <!-- Silver chain arc -->
+    <path d="M 220 140 Q 210 380 400 455 Q 590 380 580 140" fill="none" stroke="url(#silver)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 220 140 Q 210 380 400 455 Q 590 380 580 140" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 10" opacity="0.7"/>
+    <!-- Beads along necklace -->
+    <g>
+      <circle cx="235" cy="275" r="22" fill="url(#amber)" stroke="url(#silver)" stroke-width="5"/>
+      <circle cx="275" cy="345" r="20" fill="url(#coral)" stroke="url(#silver)" stroke-width="5"/>
+      <circle cx="325" cy="405" r="24" fill="url(#amber)" stroke="url(#silver)" stroke-width="5"/>
+      <circle cx="475" cy="405" r="24" fill="url(#amber)" stroke="url(#silver)" stroke-width="5"/>
+      <circle cx="525" cy="345" r="20" fill="url(#coral)" stroke="url(#silver)" stroke-width="5"/>
+      <circle cx="565" cy="275" r="22" fill="url(#amber)" stroke="url(#silver)" stroke-width="5"/>
+    </g>
+    <!-- Central Amazigh silver fibula/medallion pendant -->
+    <g transform="translate(400 505)">
+      <polygon points="0,-78 68,0 0,78 -68,0" fill="url(#silver)" stroke="#52606D" stroke-width="4"/>
+      <polygon points="0,-54 46,0 0,54 -46,0" fill="#1B4965" stroke="#E4E7EB" stroke-width="3"/>
+      <circle cx="0" cy="0" r="22" fill="url(#amber)" stroke="#F5F7FA" stroke-width="4"/>
+      <!-- Hanging silver tassels -->
+      <line x1="-36" y1="45" x2="-46" y2="125" stroke="url(#silver)" stroke-width="5"/>
+      <circle cx="-46" cy="132" r="9" fill="url(#silver)"/>
+      <line x1="0" y1="78" x2="0" y2="155" stroke="url(#silver)" stroke-width="6"/>
+      <circle cx="0" cy="164" r="11" fill="url(#coral)" stroke="url(#silver)" stroke-width="3"/>
+      <line x1="36" y1="45" x2="46" y2="125" stroke="url(#silver)" stroke-width="5"/>
+      <circle cx="46" cy="132" r="9" fill="url(#silver)"/>
+    </g>
+  </g>
+</svg>

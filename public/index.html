@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دار الأصالة | متجر منتوجات الصناعة التقليدية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- شريط الإعلان العلوي -->
+  <div class="announcement-bar">
+    <span data-i18n="announcement">✨ شحن مجاني للطلبات فوق 600 درهم • صناعة يدوية أصيلة 100% من أمهر الحرفيين • الدفع عند الاستلام</span>
+  </div>
+
+  <!-- الترويسة الرئيسية -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandHomeBtn">
+        <span class="brand-emblem">۞</span>
+        <div>
+          <span class="brand-title" data-i18n="brandTitle">دار الأصالة</span>
+          <span class="brand-sub" data-i18n="brandSub">للصناعة التقليدية</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#catalog" class="nav-link" data-i18n="navCatalog">المعرض</a>
+        <a href="#heritage" class="nav-link" data-i18n="navHeritage">المدن الحرفية</a>
+        <a href="#reviews" class="nav-link" data-i18n="navReviews">آراء العملاء</a>
+        <button type="button" class="nav-link nav-btn" id="openTrackBtn" data-i18n="navTrack">تتبع الطلب</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن خزف، زربية، نحاس..." aria-label="البحث عن المنتجات" />
+        </div>
+        <button type="button" class="lang-toggle" id="langToggleBtn" aria-label="تبديل اللغة">EN</button>
+        <button type="button" class="fav-trigger" id="openAccountBtn" aria-label="حساب العميل">
+          <span id="accountBtnLabel" data-i18n="accountBtn">👤 حسابي</span>
+        </button>
+        <button type="button" class="fav-trigger" id="favFilterBtn" aria-label="المفضلة">
+          <span data-i18n="favBtn">♥ المفضلة</span>
+          <span class="fav-badge" id="favCount">0</span>
+        </button>
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="فتح سلة التسوق">
+          <span data-i18n="cartBtn">🛒 السلة</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-kicker" data-i18n="heroKicker">حرفية متوارثة عبر الأجيال</span>
+        <h1 data-i18n="heroTitle">تحف تقليدية مصنوعة باليد تنبض بروح التراث الأصيل</h1>
+        <p data-i18n="heroDesc">
+          نجمع لك في دار الأصالة أرقى إبداعات المعلمين الحرفيين من فاس ومراكش وآسفي والصويرة وورزازات؛ قطع فريدة من الخزف الملكي، النحاس المنقوش، الزرابي الأمازيغية، والجلد الطبيعي.
+        </p>
+        <div class="hero-cta">
+          <a href="#catalog" class="btn btn-primary" data-i18n="heroBrowse">تصفح التحف الحرفية</a>
+          <button type="button" class="btn btn-outline" id="heroFeaturedBtn" data-i18n="heroFeatured">الأكثر طلباً</button>
+        </div>
+        <div class="hero-trust">
+          <div><strong data-i18n="trustCities">+6 مدن</strong><span data-i18n="trustCitiesSub">تعاونيات حرفية</span></div>
+          <div><strong data-i18n="trustHand">100% يدوي</strong><span data-i18n="trustHandSub">صنع أصيل مضمون</span></div>
+          <div><strong data-i18n="trustShip">48-72 ساعة</strong><span data-i18n="trustShipSub">توصيل لجميع المدن</span></div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-frame">
+          <img src="/images/hero-crafts.jpg" alt="عرض لمنتوجات الصناعة التقليدية المغربية والعربية" />
+          <div class="hero-floating-card">
+            <span class="floating-dot"></span>
+            <div>
+              <strong data-i18n="heroFloatTitle">مجموعة الموسم التراثية</strong>
+              <small data-i18n="heroFloatSub">خزف فاسي • نحاس مراكشي • خشب العرعار</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفئات -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag" data-i18n="catsTag">الأقسام الحرفية</span>
+          <h2 data-i18n="catsTitle">اكتشف فنون الصناعة التقليدية</h2>
+        </div>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- معرض المنتجات -->
+  <section class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div>
+          <span class="section-tag" data-i18n="catalogTag">المعرض الحصري</span>
+          <h2 id="catalogTitle" data-i18n="catalogTitleAll">جميع المنتوجات التقليدية</h2>
+        </div>
+
+        <div class="filters-row">
+          <select id="countryFilter" aria-label="تصفية حسب بلد الصنع">
+            <option value="all" data-i18n="allCountries">كل الدول</option>
+          </select>
+
+          <select id="cityFilter" aria-label="تصفية حسب مدينة الصنع">
+            <option value="all" data-i18n="allCities">كل المدن الحرفية</option>
+          </select>
+
+          <select id="priceFilter" aria-label="تصفية حسب السعر">
+            <option value="all" data-i18n="priceAll">كل الأسعار</option>
+            <option value="under400" data-i18n="priceUnder400">أقل من 400 درهم</option>
+            <option value="400to800" data-i18n="price400to800">400 – 800 درهم</option>
+            <option value="over800" data-i18n="priceOver800">أكثر من 800 درهم</option>
+          </select>
+
+          <select id="sortFilter" aria-label="ترتيب المنتجات">
+            <option value="featured" data-i18n="sortFeatured">المميزة أولاً</option>
+            <option value="newest" data-i18n="sortNewest">الأحدث</option>
+            <option value="price_asc" data-i18n="sortPriceAsc">السعر: من الأقل للأعلى</option>
+            <option value="price_desc" data-i18n="sortPriceDesc">السعر: من الأعلى للأقل</option>
+          </select>
+
+          <button type="button" class="btn btn-ghost hidden" id="resetFiltersBtn" data-i18n="resetFilters">إعادة ضبط</button>
+        </div>
+      </div>
+
+      <div class="category-pills" id="categoryPills"></div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- المدن الحرفية -->
+  <section class="heritage-section" id="heritage">
+    <div class="container">
+      <div class="section-head center">
+        <span class="section-tag" data-i18n="heritageTag">منبع الإبداع</span>
+        <h2 data-i18n="heritageTitle">رحلة عبر حواضر الصناعة التقليدية</h2>
+      </div>
+      <div class="heritage-grid">
+        <article class="heritage-card">
+          <h3 data-i18n="h1Title">فاس — عاصمة الخزف والدباغة</h3>
+          <p data-i18n="h1Desc">تشتهر بالخزف الأزرق الكوبالتي المنقوش باليد، ودباغة الجلود الطبيعية بطرق تقليدية عريقة.</p>
+        </article>
+        <article class="heritage-card">
+          <h3 data-i18n="h2Title">مراكش — سحر النحاس والضوء</h3>
+          <p data-i18n="h2Desc">أبدع معلمو ساحة الصفارين الفوانيس المخرمة وأباريق الشاي التي تحكي قصص الهندسة الأندلسية.</p>
+        </article>
+        <article class="heritage-card">
+          <h3 data-i18n="h3Title">الصويرة وورزازات — العرعار والزربية</h3>
+          <p data-i18n="h3Desc">صناديق خشب العرعار العطري المطعمة بالصدف، وزرابي الأطلس المنسوجة بالصوف الخالص.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- آراء العملاء -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="reviews-header">
+        <div>
+          <span class="section-tag" data-i18n="reviewsTag">ثقة عملائنا</span>
+          <h2 data-i18n="reviewsTitle">آراء الجمهور وتجارب المقتنين</h2>
+        </div>
+        <div class="reviews-summary" id="reviewsSummary"></div>
+      </div>
+
+      <div class="reviews-layout">
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <aside class="review-form-card">
+          <h3 data-i18n="reviewFormTitle">شاركنا رأيك في متجرنا</h3>
+          <p class="muted" data-i18n="reviewFormSub">تجربتك تهمنا وتساعد الحرفيين على تقديم الأفضل دائماً.</p>
+          <form id="reviewForm" class="stack-form">
+            <label>الاسم الكامل *
+              <input type="text" name="customer_name" required placeholder="مثال: أمينة الإدريسي" />
+            </label>
+            <div class="form-row">
+              <label>المدينة *
+                <input type="text" name="city" required placeholder="فاس، مراكش، الرباط..." />
+              </label>
+              <label>التقييم *
+                <select name="rating" required>
+                  <option value="5">★★★★★ (ممتاز)</option>
+                  <option value="4">★★★★☆ (جيد جداً)</option>
+                  <option value="3">★★★☆☆ (جيد)</option>
+                  <option value="2">★★☆☆☆ (مقبول)</option>
+                  <option value="1">★☆☆☆☆ (ضعيف)</option>
+                </select>
+              </label>
+            </div>
+            <label>القطعة المقتناة (اختياري)
+              <select name="product_id" id="reviewProductSelect">
+                <option value="" data-i18n="reviewAnyProduct">تجربة عامة في المتجر</option>
+              </select>
+            </label>
+            <label>رأيك وتعليقك *
+              <textarea name="comment" rows="3" required minlength="5" placeholder="اكتب انطباعك عن الجودة والتغليف والتوصيل..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full" id="submitReviewBtn" data-i18n="reviewSubmit">نشر التقييم</button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- تذييل الصفحة -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-emblem">۞</span>
+          <div>
+            <span class="brand-title" data-i18n="brandTitle">دار الأصالة</span>
+            <span class="brand-sub" data-i18n="footerSub">حرفة يدوية بروح معاصرة</span>
+          </div>
+        </div>
+        <p class="footer-desc" data-i18n="footerDesc">منصة لدعم الصناع التقليديين وتوصيل تحفهم الفنية إلى كل بيت بعناية وأمان.</p>
+      </div>
+      <div class="footer-links">
+        <strong data-i18n="footerLinks">روابط سريعة</strong>
+        <a href="#catalog" data-i18n="footerBrowse">تصفح المعرض</a>
+        <button type="button" class="link-btn" id="footerTrackBtn" data-i18n="footerTrack">تتبع حالة الطلب</button>
+        <button type="button" class="link-btn owner-link" id="footerAdminBtn">🔒 <span data-i18n="footerAdmin">دخول صاحب المتجر</span></button>
+      </div>
+      <div class="footer-contact">
+        <strong data-i18n="footerContact">خدمة الزبائن</strong>
+        <p data-i18n="footerPhone">الدعم عبر الهاتف: 0522-00-00-00</p>
+        <p data-i18n="footerDelivery">التوصيل: الدار البيضاء، الرباط، فاس، مراكش، طنجة وجميع المدن</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- سلة التسوق الجانبية -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 data-i18n="cartTitle">🛒 سلة المشتريات</h3>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="إغلاق السلة">✕</button>
+    </div>
+
+    <div class="shipping-progress" id="shippingProgress"></div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="drawer-foot">
+      <div class="summary-line">
+        <span data-i18n="subtotal">المجموع الفرعي</span>
+        <strong id="cartSubtotal">0 درهم</strong>
+      </div>
+      <div class="summary-line">
+        <span data-i18n="shipping">رسوم التوصيل</span>
+        <strong id="cartShipping">0 درهم</strong>
+      </div>
+      <div class="summary-line total-line">
+        <span data-i18n="total">الإجمالي</span>
+        <strong id="cartTotal">0 درهم</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="goCheckoutBtn" data-i18n="checkoutBtn">إتمام الطلب الآن</button>
+    </div>
+  </aside>
+
+  <!-- نافذة تفاصيل المنتج -->
+  <div class="modal hidden" id="productModal">
+    <div class="modal-card modal-lg">
+      <button type="button" class="icon-close modal-close" data-close="productModal">✕</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- نافذة إتمام الطلب -->
+  <div class="modal hidden" id="checkoutModal">
+    <div class="modal-card">
+      <button type="button" class="icon-close modal-close" data-close="checkoutModal">✕</button>
+      <div id="checkoutFormView">
+        <h3 data-i18n="checkoutTitle">إتمام الطلب</h3>
+        <p class="muted" data-i18n="checkoutSub">أدخل بيانات التوصيل لتأكيد طلبك من دار الأصالة.</p>
+        <form id="checkoutForm" class="stack-form">
+          <div class="form-row">
+            <label>الاسم الكامل *
+              <input type="text" name="customer_name" required placeholder="مثال: سلمى المنصوري" />
+            </label>
+            <label>رقم الهاتف *
+              <input type="tel" name="phone" required placeholder="06XXXXXXXX" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label data-i18n="countryLabel">الدولة *
+              <select name="country" id="checkoutCountrySelect" required></select>
+            </label>
+            <label>المدينة *
+              <input type="text" name="city" required placeholder="الدار البيضاء، الرياض، باريس..." />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>طريقة الدفع
+              <select name="payment_method" id="paymentMethodSelect">
+                <option value="بطاقة بنكية (دفع إلكتروني)">💳 بطاقة بنكية (دفع إلكتروني)</option>
+                <option value="الدفع عند الاستلام">الدفع عند الاستلام (نقداً)</option>
+                <option value="تحويل بنكي">تحويل بنكي</option>
+              </select>
+            </label>
+            <label>عنوان التوصيل الكامل *
+              <input type="text" name="address" required placeholder="الحي، الشارع، رقم المنزل..." />
+            </label>
+          </div>
+          <small id="checkoutShippingNote" class="muted" style="margin-top:-6px;"></small>
+          <div class="coupon-box">
+            <label data-i18n="couponLabel">كود الخصم (اختياري)</label>
+            <div class="inline-form" style="margin:6px 0 0;">
+              <input type="text" id="couponCodeInput" data-i18n-placeholder="couponPlaceholder" placeholder="مثال: ASSALA10 أو MARHABA50" dir="ltr" />
+              <button type="button" class="btn btn-outline btn-sm" id="applyCouponBtn" data-i18n="applyCoupon">تطبيق</button>
+              <button type="button" class="btn btn-danger btn-sm hidden" id="removeCouponBtn" data-i18n="removeCoupon">إزالة</button>
+            </div>
+            <small id="couponFeedback" class="muted"></small>
+          </div>
+          <label>ملاحظات إضافية (اختياري)
+            <textarea name="notes" rows="2" placeholder="تغليف هدية أو وقت التوصيل المفضل..."></textarea>
+          </label>
+          <div class="checkout-summary-box" id="checkoutSummaryBox"></div>
+          <button type="submit" class="btn btn-primary btn-full" id="submitOrderBtn" data-i18n="checkoutSubmit">تأكيد الطلب وإرساله</button>
+        </form>
+      </div>
+      <div id="checkoutPaymentView" class="hidden"></div>
+      <div id="checkoutReceiptView" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- نافذة حساب العميل -->
+  <div class="modal hidden" id="accountModal">
+    <div class="modal-card modal-lg">
+      <button type="button" class="icon-close modal-close" data-close="accountModal">✕</button>
+
+      <!-- بوابة دخول / إنشاء حساب -->
+      <div id="accountAuthView">
+        <h3 data-i18n="accountTitle">حساب العميل</h3>
+        <p class="muted" data-i18n="accountSub">سجّل دخولك لحفظ عناوينك، مزامنة المفضلة، ومتابعة سجل طلباتك.</p>
+        <div class="admin-tabs" style="margin:12px 0;">
+          <button type="button" class="tab-btn active" data-acc-tab="customerLoginFormWrap" data-i18n="accountLoginTab">تسجيل الدخول</button>
+          <button type="button" class="tab-btn" data-acc-tab="customerRegisterFormWrap" data-i18n="accountRegisterTab">إنشاء حساب</button>
+        </div>
+
+        <div id="customerLoginFormWrap">
+          <form id="customerLoginForm" class="stack-form">
+            <label>البريد الإلكتروني *
+              <input type="email" name="email" required placeholder="name@example.com" dir="ltr" />
+            </label>
+            <label>كلمة المرور *
+              <input type="password" name="password" required placeholder="••••••••" />
+            </label>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="accountLoginTab">تسجيل الدخول</button>
+          </form>
+        </div>
+
+        <div id="customerRegisterFormWrap" class="hidden">
+          <form id="customerRegisterForm" class="stack-form">
+            <div class="form-row">
+              <label>الاسم الكامل *
+                <input type="text" name="full_name" required placeholder="مثال: أمينة الإدريسي" />
+              </label>
+              <label>رقم الهاتف
+                <input type="tel" name="phone" placeholder="06XXXXXXXX" dir="ltr" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>البريد الإلكتروني *
+                <input type="email" name="email" required placeholder="name@example.com" dir="ltr" />
+              </label>
+              <label>كلمة المرور (6 أحرف على الأقل) *
+                <input type="password" name="password" required minlength="6" placeholder="••••••••" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>الدولة
+                <select name="country" id="registerCountrySelect"></select>
+              </label>
+              <label>المدينة
+                <input type="text" name="city" placeholder="الرباط، الدار البيضاء، الرياض..." />
+              </label>
+            </div>
+            <label>العنوان الكامل
+              <input type="text" name="address" placeholder="الحي، الشارع، رقم المنزل..." />
+            </label>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="accountRegisterTab">إنشاء حساب</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- لوحة العميل بعد تسجيل الدخول -->
+      <div id="accountDashboardView" class="hidden">
+        <div class="admin-header">
+          <div>
+            <h3 id="accountWelcomeName">مرحباً</h3>
+            <p class="muted" id="accountEmailSubtitle" dir="ltr"></p>
+          </div>
+          <div class="admin-tabs">
+            <button type="button" class="tab-btn active" data-acc-dash-tab="accountOrdersPanel" data-i18n="accountOrdersTab">طلباتي</button>
+            <button type="button" class="tab-btn" data-acc-dash-tab="accountProfilePanel" data-i18n="accountProfileTab">البيانات والعنوان</button>
+            <button type="button" class="btn btn-outline btn-sm" id="customerLogoutBtn" data-i18n="accountLogout">تسجيل الخروج</button>
+          </div>
+        </div>
+
+        <div id="accountOrdersPanel" style="margin-top:16px;"></div>
+        <div id="accountProfilePanel" class="hidden" style="margin-top:16px;">
+          <form id="customerProfileForm" class="stack-form">
+            <div class="form-row">
+              <label>الاسم الكامل *
+                <input type="text" name="full_name" required />
+              </label>
+              <label>رقم الهاتف
+                <input type="tel" name="phone" dir="ltr" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>الدولة
+                <select name="country" id="profileCountrySelect"></select>
+              </label>
+              <label>المدينة
+                <input type="text" name="city" />
+              </label>
+            </div>
+            <label>عنوان التوصيل المحفوظ
+              <input type="text" name="address" />
+            </label>
+            <button type="submit" class="btn btn-primary">حفظ البيانات والعنوان</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تتبع الطلب -->
+  <div class="modal hidden" id="trackModal">
+    <div class="modal-card">
+      <button type="button" class="icon-close modal-close" data-close="trackModal">✕</button>
+      <h3 data-i18n="trackTitle">تتبع حالة الطلب</h3>
+      <p class="muted" data-i18n="trackSub">أدخل رقم الطلب الذي حصلت عليه عند التأكيد (مثال: ASS-20261206-1234).</p>
+      <form id="trackForm" class="inline-form">
+        <input type="text" id="trackOrderInput" required placeholder="ASS-XXXXXXXX-XXXX" dir="ltr" />
+        <button type="submit" class="btn btn-primary" data-i18n="trackBtn">بحث</button>
+      </form>
+      <div id="trackResult" class="track-result"></div>
+    </div>
+  </div>
+
+  <!-- نافذة لوحة التاجر (الإدارة المحمية) -->
+  <div class="modal hidden" id="adminModal">
+    <div class="modal-card modal-xl">
+      <button type="button" class="icon-close modal-close" data-close="adminModal">✕</button>
+
+      <!-- بوابة دخول صاحب المتجر -->
+      <div id="adminLoginView" class="admin-login-box">
+        <span class="section-tag" data-i18n="adminLoginTag">منطقة خاصة بصاحب المتجر</span>
+        <h3 data-i18n="adminLoginTitle">تسجيل دخول لوحة التاجر</h3>
+        <p class="muted" data-i18n="adminLoginSub">هذه اللوحة محمية ومخصصة لإدارة المتجر فقط. أدخل كلمة مرور المالك للمتابعة.</p>
+        <form id="adminLoginForm" class="stack-form">
+          <label>كلمة مرور صاحب المتجر *
+            <input type="password" id="adminPasswordInput" name="password" required placeholder="••••••••" autocomplete="current-password" />
+          </label>
+          <button type="submit" class="btn btn-primary btn-full" id="adminLoginSubmitBtn" data-i18n="adminLoginBtn">دخول إلى لوحة التحكم</button>
+        </form>
+      </div>
+
+      <!-- محتوى لوحة التاجر بعد التحقق -->
+      <div id="adminDashboardView" class="hidden">
+        <div class="admin-header">
+          <div>
+            <h3 data-i18n="adminTitle">لوحة تحكم التاجر — دار الأصالة</h3>
+            <p class="muted" data-i18n="adminSub">إدارة المنتجات التقليدية، المخزون، ومتابعة طلبات الزبائن</p>
+          </div>
+          <div class="admin-tabs">
+            <button type="button" class="tab-btn active" data-tab="ordersTab" data-i18n="tabOrders">الطلبات</button>
+            <button type="button" class="tab-btn" data-tab="productsTab" data-i18n="tabProducts">المنتجات</button>
+            <button type="button" class="tab-btn" data-tab="addProductTab" data-i18n="tabAddProduct">+ منتج جديد</button>
+            <button type="button" class="tab-btn" data-tab="couponsTab" data-i18n="tabCoupons">كوبونات الخصم</button>
+            <button type="button" class="tab-btn" data-tab="countriesTab" data-i18n="tabCountries">الدول والشحن</button>
+            <button type="button" class="btn btn-outline btn-sm" id="adminLogoutBtn" data-i18n="adminLogout">خروج</button>
+          </div>
+        </div>
+
+        <div class="admin-stats" id="adminStats"></div>
+
+        <div class="admin-panel" id="ordersTab"></div>
+        <div class="admin-panel hidden" id="productsTab"></div>
+        <div class="admin-panel hidden" id="addProductTab">
+        <form id="addProductForm" class="stack-form">
+          <div class="form-row">
+            <label>اسم القطعة الحرفية *
+              <input type="text" name="name" required placeholder="مثال: إبريق نحاسي فاسي منقوش" />
+            </label>
+            <label>الفئة *
+              <select name="category_id" id="adminCategorySelect" required></select>
+            </label>
+          </div>
+          <div class="form-row three">
+            <label>السعر (درهم) *
+              <input type="number" name="price" min="1" step="1" required placeholder="350" />
+            </label>
+            <label>السعر قبل التخفيض (اختياري)
+              <input type="number" name="old_price" min="1" step="1" placeholder="420" />
+            </label>
+            <label>المخزون *
+              <input type="number" name="stock" min="0" step="1" value="10" required />
+            </label>
+          </div>
+          <div class="form-row three">
+            <label>مدينة الصنع *
+              <input type="text" name="artisan_city" required placeholder="فاس، مراكش، آسفي..." />
+            </label>
+            <label>بلد الصنع *
+              <input type="text" name="artisan_country" value="المغرب" required placeholder="المغرب، تونس، مصر..." />
+            </label>
+            <label>اسم المعلم / التعاونية
+              <input type="text" name="artisan_name" placeholder="ورشة الأصالة" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>المادة الأولية
+              <input type="text" name="material" placeholder="نحاس / خزف / جلد طبيعي..." />
+            </label>
+            <label>الأبعاد
+              <input type="text" name="dimensions" placeholder="مثال: 30 سم × 20 سم" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>صورة من المعرض
+              <select name="image_url">
+                <option value="/images/ceramic-fez.jpg">خزف فاسي أزرق</option>
+                <option value="/images/pottery-safi.jpg">فخار آسفي الزمردي</option>
+                <option value="/images/brass-lantern.jpg">نحاسيات وفانوس مراكشي</option>
+                <option value="/images/leather-pouf.jpg">جلد طبيعي وبلغة</option>
+                <option value="/images/thuya-box.jpg">صندوق خشب العرعار</option>
+                <option value="/images/berber-rug.svg">زربية أمازيغية</option>
+                <option value="/images/silver-jewelry.svg">فضيات وحلي أمازيغية</option>
+              </select>
+            </label>
+            <label>أو رابط صورة مخصص (اختياري)
+              <input type="url" name="custom_image_url" placeholder="https://..." dir="ltr" />
+            </label>
+          </div>
+          <div class="upload-box">
+            <label style="flex:1; min-width:220px;">📤 رفع صورة مباشرة من الجهاز (JPG / PNG / WEBP — حتى 5MB)
+              <input type="file" id="addProductImageFile" accept="image/jpeg,image/png,image/webp,image/gif" />
+            </label>
+            <input type="hidden" name="uploaded_image_url" id="addUploadedImageUrl" />
+            <img id="addProductImagePreview" class="upload-preview hidden" alt="معاينة الصورة المرفوعة" />
+            <small id="addProductUploadStatus" class="muted"></small>
+          </div>
+          <div class="form-row">
+            <label>شارة مميزة (اختياري)
+              <input type="text" name="badge" placeholder="مثال: جديد، قطعة نادرة، الأكثر طلباً" />
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="featured" value="1" checked />
+              عرض ضمن المنتجات المميزة
+            </label>
+          </div>
+          <label>وصف القطعة الحرفية *
+            <textarea name="description" rows="3" required placeholder="اكتب تفاصيل الصنع اليدوي وقصة القطعة..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">حفظ ونشر المنتج في المتجر</button>
+        </form>
+      </div>
+      <div class="admin-panel hidden" id="couponsTab"></div>
+      <div class="admin-panel hidden" id="countriesTab"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل منتج -->
+  <div class="modal hidden" id="editProductModal">
+    <div class="modal-card modal-lg">
+      <button type="button" class="icon-close modal-close" data-close="editProductModal">✕</button>
+      <h3>تعديل بيانات المنتج</h3>
+      <form id="editProductForm" class="stack-form">
+        <input type="hidden" name="id" />
+        <div class="form-row">
+          <label>اسم القطعة الحرفية *
+            <input type="text" name="name" required />
+          </label>
+          <label>الفئة *
+            <select name="category_id" id="editCategorySelect" required></select>
+          </label>
+        </div>
+        <div class="form-row three">
+          <label>السعر (درهم) *
+            <input type="number" name="price" min="1" step="1" required />
+          </label>
+          <label>السعر قبل التخفيض
+            <input type="number" name="old_price" min="1" step="1" />
+          </label>
+          <label>المخزون *
+            <input type="number" name="stock" min="0" step="1" required />
+          </label>
+        </div>
+        <div class="form-row three">
+          <label>مدينة الصنع *
+            <input type="text" name="artisan_city" required />
+          </label>
+          <label>بلد الصنع *
+            <input type="text" name="artisan_country" required />
+          </label>
+          <label>اسم المعلم / التعاونية
+            <input type="text" name="artisan_name" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>المادة الأولية
+            <input type="text" name="material" />
+          </label>
+          <label>الأبعاد
+            <input type="text" name="dimensions" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>رابط الصورة
+            <input type="text" name="image_url" dir="ltr" />
+          </label>
+          <label>شارة مميزة
+            <input type="text" name="badge" />
+          </label>
+        </div>
+        <div class="upload-box">
+          <label style="flex:1; min-width:220px;">📤 استبدال الصورة من الجهاز (JPG / PNG / WEBP — حتى 5MB)
+            <input type="file" id="editProductImageFile" accept="image/jpeg,image/png,image/webp,image/gif" />
+          </label>
+          <img id="editProductImagePreview" class="upload-preview" alt="معاينة صورة المنتج" />
+          <small id="editProductUploadStatus" class="muted"></small>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" name="featured" value="1" />
+          عرض ضمن المنتجات المميزة
+        </label>
+        <label>وصف القطعة الحرفية *
+          <textarea name="description" rows="3" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- إشعار عائم -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

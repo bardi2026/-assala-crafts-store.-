@@ -1,0 +1,29 @@
+{
+  "name": "assala-crafts-store",
+  "version": "1.0.0",
+  "description": "دار الأصالة - متجر إلكتروني لمنتوجات الصناعة التقليدية (TypeScript + Express + SQLite)",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsc && node dist/server.js",
+    "test": "tsc && node --test dist/tests/*.test.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "traditional-crafts",
+    "artisan",
+    "arabic",
+    "typescript",
+    "sqlite"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

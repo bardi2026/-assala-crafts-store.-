@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6EFE4"/>
+      <stop offset="100%" stop-color="#E7D8C3"/>
+    </linearGradient>
+    <linearGradient id="wool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF5EC"/>
+      <stop offset="100%" stop-color="#EFE4D2"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#4A2E1B" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <g filter="url(#shadow)" transform="translate(145 100)">
+    <!-- Fringes top & bottom -->
+    <g stroke="#EDE2D0" stroke-width="4" stroke-linecap="round">
+      <line x1="25" y1="-22" x2="25" y2="0"/><line x1="55" y1="-22" x2="55" y2="0"/>
+      <line x1="85" y1="-22" x2="85" y2="0"/><line x1="115" y1="-22" x2="115" y2="0"/>
+      <line x1="145" y1="-22" x2="145" y2="0"/><line x1="175" y1="-22" x2="175" y2="0"/>
+      <line x1="205" y1="-22" x2="205" y2="0"/><line x1="235" y1="-22" x2="235" y2="0"/>
+      <line x1="265" y1="-22" x2="265" y2="0"/><line x1="295" y1="-22" x2="295" y2="0"/>
+      <line x1="325" y1="-22" x2="325" y2="0"/><line x1="355" y1="-22" x2="355" y2="0"/>
+      <line x1="385" y1="-22" x2="385" y2="0"/><line x1="415" y1="-22" x2="415" y2="0"/>
+      <line x1="445" y1="-22" x2="445" y2="0"/><line x1="475" y1="-22" x2="475" y2="0"/>
+      <line x1="25" y1="600" x2="25" y2="624"/><line x1="55" y1="600" x2="55" y2="624"/>
+      <line x1="85" y1="600" x2="85" y2="624"/><line x1="115" y1="600" x2="115" y2="624"/>
+      <line x1="145" y1="600" x2="145" y2="624"/><line x1="175" y1="600" x2="175" y2="624"/>
+      <line x1="205" y1="600" x2="205" y2="624"/><line x1="235" y1="600" x2="235" y2="624"/>
+      <line x1="265" y1="600" x2="265" y2="624"/><line x1="295" y1="600" x2="295" y2="624"/>
+      <line x1="325" y1="600" x2="325" y2="624"/><line x1="355" y1="600" x2="355" y2="624"/>
+      <line x1="385" y1="600" x2="385" y2="624"/><line x1="415" y1="600" x2="415" y2="624"/>
+      <line x1="445" y1="600" x2="445" y2="624"/><line x1="475" y1="600" x2="475" y2="624"/>
+    </g>
+    <rect x="0" y="0" width="510" height="600" rx="10" fill="url(#wool)" stroke="#C9B79C" stroke-width="3"/>
+    <!-- Woven terracotta bands -->
+    <rect x="24" y="28" width="462" height="16" fill="#B84A27"/>
+    <rect x="24" y="52" width="462" height="6" fill="#1B4965"/>
+    <rect x="24" y="556" width="462" height="16" fill="#B84A27"/>
+    <rect x="24" y="542" width="462" height="6" fill="#1B4965"/>
+    <!-- Geometric Berber diamond lattice -->
+    <g fill="none" stroke="#2D231E" stroke-width="5" stroke-linejoin="round">
+      <polygon points="255,95 365,195 255,295 145,195"/>
+      <polygon points="255,295 365,395 255,495 145,395"/>
+      <polygon points="145,195 255,295 145,395 50,295"/>
+      <polygon points="365,195 460,295 365,395 255,295"/>
+    </g>
+    <g fill="#B84A27">
+      <polygon points="255,155 300,195 255,235 210,195"/>
+      <polygon points="255,355 300,395 255,435 210,395"/>
+    </g>
+    <g fill="#C59B43">
+      <polygon points="145,270 175,295 145,320 115,295"/>
+      <polygon points="365,270 395,295 365,320 335,295"/>
+    </g>
+    <g fill="#1B4965">
+      <circle cx="255" cy="195" r="10"/>
+      <circle cx="255" cy="395" r="10"/>
+      <circle cx="255" cy="295" r="8"/>
+    </g>
+  </g>
+</svg>
