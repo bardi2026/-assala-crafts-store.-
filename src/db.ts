@@ -353,7 +353,7 @@ function seedInitialData(db: DatabaseSync): void {
       slug: 'woodwork',
       name_ar: 'فن الخشب والعرعار',
       description: 'صناديق وتحف من خشب العرعار المطعم بالصدف وعرق اللؤلؤ',
-      icon: '🪵',
+      icon: '🌲',
       sort_order: 5,
     },
     {
@@ -430,7 +430,7 @@ function seedInitialData(db: DatabaseSync): void {
       dimensions: '200 سم × 140 سم',
       description:
         'زربية تقليدية منسوجة على النول الخشبي على مدار أسابيع بأيدي حرفيات الأطلس، تمنح دفئاً وأصالة استثنائية لغرفة المعيشة.',
-      image_url: '/images/berber-rug.svg',
+      image_url: '/images/berber-rug.jpg',
       featured: 1,
       badge: 'قطعة نادرة',
     },
@@ -498,7 +498,7 @@ function seedInitialData(db: DatabaseSync): void {
       dimensions: 'طول السلسلة 46 سم',
       description:
         'قطعة تراثية من صياغة الفضة في الجنوب، مصاغة يدوياً بتقنية التخريم الفضي الدقيق وتفاصيل المينا التقليدية.',
-      image_url: '/images/silver-jewelry.svg',
+      image_url: '/images/silver-jewelry.jpg',
       featured: 1,
       badge: 'قطعة نادرة',
     },
@@ -515,7 +515,7 @@ function seedInitialData(db: DatabaseSync): void {
       dimensions: 'قطر 45 سم',
       description:
         'صينية تقديم دائرية بحواف مزخرفة ونقوش أندلسية دقيقة تبرز جمال ضيافة الشاي المغربي والعربي الأصيل.',
-      image_url: '/images/brass-lantern.jpg',
+      image_url: '/images/fez-tea-tray.jpg',
       featured: 0,
       badge: null,
     },
@@ -532,7 +532,7 @@ function seedInitialData(db: DatabaseSync): void {
       dimensions: '180 سم × 130 سم',
       description:
         'نسيج ناعم بألوان دافئة وشرابات مضفرة يدوياً يضفي لمسة تراثية مريحة على الأرائك والأسرة.',
-      image_url: '/images/berber-rug.svg',
+      image_url: '/images/tetouan-throw.jpg',
       featured: 0,
       badge: null,
     },

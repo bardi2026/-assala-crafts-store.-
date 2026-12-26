@@ -75,7 +75,7 @@
 
       <div class="hero-media">
         <div class="hero-frame">
-          <img src="/images/hero-crafts.jpg" alt="عرض لمنتوجات الصناعة التقليدية المغربية والعربية" />
+          <img src="/images/hero-crafts.jpg" data-i18n-alt="heroImgAlt" alt="عرض لمنتوجات الصناعة التقليدية المغربية والعربية" />
           <div class="hero-floating-card">
             <span class="floating-dot"></span>
             <div>
@@ -185,30 +185,30 @@
           <h3 data-i18n="reviewFormTitle">شاركنا رأيك في متجرنا</h3>
           <p class="muted" data-i18n="reviewFormSub">تجربتك تهمنا وتساعد الحرفيين على تقديم الأفضل دائماً.</p>
           <form id="reviewForm" class="stack-form">
-            <label>الاسم الكامل *
-              <input type="text" name="customer_name" required placeholder="مثال: أمينة الإدريسي" />
+            <label><span data-i18n="reviewNameLabel">الاسم الكامل *</span>
+              <input type="text" name="customer_name" required data-i18n-placeholder="reviewNamePlaceholder" placeholder="مثال: أمينة الإدريسي" />
             </label>
             <div class="form-row">
-              <label>المدينة *
-                <input type="text" name="city" required placeholder="فاس، مراكش، الرباط..." />
+              <label><span data-i18n="reviewCityLabel">المدينة *</span>
+                <input type="text" name="city" required data-i18n-placeholder="reviewCityPlaceholder" placeholder="فاس، مراكش، الرباط..." />
               </label>
-              <label>التقييم *
+              <label><span data-i18n="reviewRatingLabel">التقييم *</span>
                 <select name="rating" required>
-                  <option value="5">★★★★★ (ممتاز)</option>
-                  <option value="4">★★★★☆ (جيد جداً)</option>
-                  <option value="3">★★★☆☆ (جيد)</option>
-                  <option value="2">★★☆☆☆ (مقبول)</option>
-                  <option value="1">★☆☆☆☆ (ضعيف)</option>
+                  <option value="5" data-i18n="rating5">★★★★★ (ممتاز)</option>
+                  <option value="4" data-i18n="rating4">★★★★☆ (جيد جداً)</option>
+                  <option value="3" data-i18n="rating3">★★★☆☆ (جيد)</option>
+                  <option value="2" data-i18n="rating2">★★☆☆☆ (مقبول)</option>
+                  <option value="1" data-i18n="rating1">★☆☆☆☆ (ضعيف)</option>
                 </select>
               </label>
             </div>
-            <label>القطعة المقتناة (اختياري)
+            <label><span data-i18n="reviewProductLabel">القطعة المقتناة (اختياري)</span>
               <select name="product_id" id="reviewProductSelect">
                 <option value="" data-i18n="reviewAnyProduct">تجربة عامة في المتجر</option>
               </select>
             </label>
-            <label>رأيك وتعليقك *
-              <textarea name="comment" rows="3" required minlength="5" placeholder="اكتب انطباعك عن الجودة والتغليف والتوصيل..."></textarea>
+            <label><span data-i18n="reviewCommentLabel">رأيك وتعليقك *</span>
+              <textarea name="comment" rows="3" required minlength="5" data-i18n-placeholder="reviewCommentPlaceholder" placeholder="اكتب انطباعك عن الجودة والتغليف والتوصيل..."></textarea>
             </label>
             <button type="submit" class="btn btn-primary btn-full" id="submitReviewBtn" data-i18n="reviewSubmit">نشر التقييم</button>
           </form>
@@ -541,10 +541,12 @@
                 <option value="/images/ceramic-fez.jpg">خزف فاسي أزرق</option>
                 <option value="/images/pottery-safi.jpg">فخار آسفي الزمردي</option>
                 <option value="/images/brass-lantern.jpg">نحاسيات وفانوس مراكشي</option>
+                <option value="/images/fez-tea-tray.jpg">صينية شاي نحاسية فاسية</option>
                 <option value="/images/leather-pouf.jpg">جلد طبيعي وبلغة</option>
                 <option value="/images/thuya-box.jpg">صندوق خشب العرعار</option>
-                <option value="/images/berber-rug.svg">زربية أمازيغية</option>
-                <option value="/images/silver-jewelry.svg">فضيات وحلي أمازيغية</option>
+                <option value="/images/berber-rug.jpg">زربية أمازيغية</option>
+                <option value="/images/tetouan-throw.jpg">غطاء صوفي ووسائد تطوانية</option>
+                <option value="/images/silver-jewelry.jpg">فضيات وحلي أمازيغية</option>
               </select>
             </label>
             <label>أو رابط صورة مخصص (اختياري)

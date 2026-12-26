@@ -105,6 +105,10 @@ function applyLanguage() {
     el.placeholder = t(el.dataset.i18nPlaceholder);
   });
 
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    el.alt = t(el.dataset.i18nAlt);
+  });
+
   const langBtn = document.getElementById('langToggleBtn');
   if (langBtn) langBtn.textContent = t('langToggle');
 
@@ -623,6 +627,11 @@ function closeModal(id) {
   document.getElementById(id).classList.add('hidden');
 }
 
+function closeAllModals() {
+  document.querySelectorAll('.modal').forEach((m) => m.classList.add('hidden'));
+  closeCart();
+}
+
 async function openProductModal(productId) {
   const { product: raw, reviews = [] } = await apiFetch(`/api/products/${productId}`);
   const product = translateProduct(raw);
@@ -665,7 +674,7 @@ async function openProductModal(productId) {
                       <strong>${escapeHtml(r.customer_name)} — ${escapeHtml(r.city)}</strong>
                       <span class="review-stars" style="font-size:0.88rem;">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
                     </div>
-                    <p style="margin:4px 0 0;">«${escapeHtml(r.comment)}»</p>
+                    <p style="margin:4px 0 0;" dir="auto">«${escapeHtml(r.comment)}»</p>
                   </div>
                 `,
                   )
@@ -1036,6 +1045,7 @@ function renderAdminCategoryOptions() {
 }
 
 async function openAdminModal() {
+  closeAllModals();
   const loginView = document.getElementById('adminLoginView');
   const dashView = document.getElementById('adminDashboardView');
 
@@ -1670,11 +1680,11 @@ function renderReviews(reviews, summary) {
       const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
       return `
         <article class="review-card">
-          <div class="review-stars" aria-label="التقييم ${r.rating} من 5">${stars}</div>
-          <p class="review-comment">«${escapeHtml(r.comment)}»</p>
+          <div class="review-stars" aria-label="${state.lang === 'en' ? `Rated ${r.rating} out of 5` : `التقييم ${r.rating} من 5`}">${stars}</div>
+          <p class="review-comment" dir="auto">«${escapeHtml(r.comment)}»</p>
           <div class="review-meta">
-            <strong>${escapeHtml(r.customer_name)} — ${escapeHtml(r.city)}</strong>
-            <span>${escapeHtml(r.product_name)}</span>
+            <strong dir="auto">${escapeHtml(r.customer_name)} — ${escapeHtml(r.city)}</strong>
+            <span dir="auto">${escapeHtml(r.product_name)}</span>
           </div>
         </article>
       `;
@@ -1984,6 +1994,13 @@ function bindEvents() {
 
   document.querySelectorAll('[data-close]').forEach((btn) => {
     btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal:not(.hidden)').forEach((m) => m.classList.add('hidden'));
+      closeCart();
+    }
   });
 
   document.getElementById('openTrackBtn').addEventListener('click', () => openModal('trackModal'));

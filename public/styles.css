@@ -1168,15 +1168,22 @@ html[dir="ltr"] .admin-table td {
 
 .toast {
   position: fixed;
-  bottom: 22px;
-  right: 22px;
+  top: 78px;
+  left: 22px;
   background: var(--ink);
   color: #fff;
   padding: 12px 18px;
   border-radius: 12px;
-  z-index: 100;
+  z-index: 120;
   box-shadow: var(--shadow);
   font-weight: 600;
+  pointer-events: none;
+  max-width: min(360px, calc(100vw - 44px));
+}
+
+html[dir="ltr"] .toast {
+  left: auto;
+  right: 22px;
 }
 
 .empty-state {
