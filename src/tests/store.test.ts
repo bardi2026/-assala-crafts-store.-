@@ -308,7 +308,10 @@ describe('Dar Al-Assala Traditional Crafts Store API', () => {
   it('supports countries list, international shipping calculation, artisan_country filter, and admin country CRUD', async () => {
     const countriesRes = await request('/api/countries');
     assert.equal(countriesRes.status, 200);
-    assert.ok(countriesRes.data.countries.length >= 9);
+    assert.ok(countriesRes.data.countries.length >= 49);
+    for (const code of ['MA', 'US', 'CA', 'FR', 'DE', 'IT', 'ES']) {
+      assert.ok(countriesRes.data.countries.some((c: { code: string }) => c.code === code));
+    }
     const fr = countriesRes.data.countries.find((c: { code: string }) => c.code === 'FR');
     assert.ok(fr);
     assert.equal(fr.shipping_cost, 140);
@@ -349,10 +352,10 @@ describe('Dar Al-Assala Traditional Crafts Store API', () => {
     const unauthAdd = await request('/api/countries', {
       method: 'POST',
       body: JSON.stringify({
-        code: 'DE',
-        name_ar: 'ألمانيا',
-        name_en: 'Germany',
-        shipping_cost: 145,
+        code: 'NZ',
+        name_ar: 'نيوزيلندا',
+        name_en: 'New Zealand',
+        shipping_cost: 240,
       }),
     });
     assert.equal(unauthAdd.status, 401);
@@ -362,24 +365,24 @@ describe('Dar Al-Assala Traditional Crafts Store API', () => {
       method: 'POST',
       headers: { Cookie: cookie },
       body: JSON.stringify({
-        code: 'DE',
-        name_ar: 'ألمانيا',
-        name_en: 'Germany',
-        shipping_cost: 145,
+        code: 'NZ',
+        name_ar: 'نيوزيلندا',
+        name_en: 'New Zealand',
+        shipping_cost: 240,
       }),
     });
     assert.equal(addRes.status, 201);
-    const deId = addRes.data.country.id;
+    const nzId = addRes.data.country.id;
 
-    const updateRes = await request(`/api/countries/${deId}`, {
+    const updateRes = await request(`/api/countries/${nzId}`, {
       method: 'PUT',
       headers: { Cookie: cookie },
-      body: JSON.stringify({ shipping_cost: 155 }),
+      body: JSON.stringify({ shipping_cost: 255 }),
     });
     assert.equal(updateRes.status, 200);
-    assert.equal(updateRes.data.country.shipping_cost, 155);
+    assert.equal(updateRes.data.country.shipping_cost, 255);
 
-    const toggleRes = await request(`/api/countries/${deId}/toggle`, {
+    const toggleRes = await request(`/api/countries/${nzId}/toggle`, {
       method: 'PATCH',
       headers: { Cookie: cookie },
     });
@@ -387,12 +390,12 @@ describe('Dar Al-Assala Traditional Crafts Store API', () => {
     assert.equal(toggleRes.data.country.active, 0);
 
     const activeAfterToggle = await request('/api/countries');
-    assert.ok(!activeAfterToggle.data.countries.some((c: { code: string }) => c.code === 'DE'));
+    assert.ok(!activeAfterToggle.data.countries.some((c: { code: string }) => c.code === 'NZ'));
 
     const allAsAdmin = await request('/api/countries?all=1', {
       headers: { Cookie: cookie },
     });
-    assert.ok(allAsAdmin.data.countries.some((c: { code: string }) => c.code === 'DE'));
+    assert.ok(allAsAdmin.data.countries.some((c: { code: string }) => c.code === 'NZ'));
 
     const catRes = await request('/api/categories');
     const tunisianProd = await request('/api/products', {

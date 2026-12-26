@@ -227,25 +227,65 @@ function seedCoupons(db: DatabaseSync): void {
 }
 
 function seedCountries(db: DatabaseSync): void {
-  const row = db
-    .prepare('SELECT COUNT(*) AS count FROM countries')
-    .get() as { count: number };
-  if (row.count > 0) return;
-
   const initialCountries = [
+    // المغرب
     { code: 'MA', name_ar: 'المغرب', name_en: 'Morocco', shipping_cost: 35, sort_order: 1 },
+    // الخليج والدول العربية
     { code: 'SA', name_ar: 'المملكة العربية السعودية', name_en: 'Saudi Arabia', shipping_cost: 120, sort_order: 2 },
     { code: 'AE', name_ar: 'الإمارات العربية المتحدة', name_en: 'United Arab Emirates', shipping_cost: 120, sort_order: 3 },
     { code: 'QA', name_ar: 'قطر', name_en: 'Qatar', shipping_cost: 120, sort_order: 4 },
     { code: 'KW', name_ar: 'الكويت', name_en: 'Kuwait', shipping_cost: 120, sort_order: 5 },
-    { code: 'EG', name_ar: 'مصر', name_en: 'Egypt', shipping_cost: 95, sort_order: 6 },
-    { code: 'TN', name_ar: 'تونس', name_en: 'Tunisia', shipping_cost: 85, sort_order: 7 },
-    { code: 'FR', name_ar: 'فرنسا', name_en: 'France', shipping_cost: 140, sort_order: 8 },
-    { code: 'ES', name_ar: 'إسبانيا', name_en: 'Spain', shipping_cost: 130, sort_order: 9 },
+    { code: 'BH', name_ar: 'البحرين', name_en: 'Bahrain', shipping_cost: 120, sort_order: 6 },
+    { code: 'OM', name_ar: 'عُمان', name_en: 'Oman', shipping_cost: 125, sort_order: 7 },
+    { code: 'JO', name_ar: 'الأردن', name_en: 'Jordan', shipping_cost: 110, sort_order: 8 },
+    { code: 'EG', name_ar: 'مصر', name_en: 'Egypt', shipping_cost: 95, sort_order: 9 },
+    { code: 'TN', name_ar: 'تونس', name_en: 'Tunisia', shipping_cost: 85, sort_order: 10 },
+    { code: 'DZ', name_ar: 'الجزائر', name_en: 'Algeria', shipping_cost: 90, sort_order: 11 },
+    { code: 'LB', name_ar: 'لبنان', name_en: 'Lebanon', shipping_cost: 115, sort_order: 12 },
+    // أمريكا الشمالية
+    { code: 'US', name_ar: 'الولايات المتحدة الأمريكية', name_en: 'United States', shipping_cost: 190, sort_order: 13 },
+    { code: 'CA', name_ar: 'كندا', name_en: 'Canada', shipping_cost: 195, sort_order: 14 },
+    // دول الاتحاد الأوروبي وأوروبا
+    { code: 'FR', name_ar: 'فرنسا', name_en: 'France', shipping_cost: 140, sort_order: 15 },
+    { code: 'ES', name_ar: 'إسبانيا', name_en: 'Spain', shipping_cost: 130, sort_order: 16 },
+    { code: 'DE', name_ar: 'ألمانيا', name_en: 'Germany', shipping_cost: 145, sort_order: 17 },
+    { code: 'IT', name_ar: 'إيطاليا', name_en: 'Italy', shipping_cost: 145, sort_order: 18 },
+    { code: 'BE', name_ar: 'بلجيكا', name_en: 'Belgium', shipping_cost: 145, sort_order: 19 },
+    { code: 'NL', name_ar: 'هولندا', name_en: 'Netherlands', shipping_cost: 145, sort_order: 20 },
+    { code: 'PT', name_ar: 'البرتغال', name_en: 'Portugal', shipping_cost: 135, sort_order: 21 },
+    { code: 'GB', name_ar: 'المملكة المتحدة', name_en: 'United Kingdom', shipping_cost: 160, sort_order: 22 },
+    { code: 'CH', name_ar: 'سويسرا', name_en: 'Switzerland', shipping_cost: 165, sort_order: 23 },
+    { code: 'AT', name_ar: 'النمسا', name_en: 'Austria', shipping_cost: 150, sort_order: 24 },
+    { code: 'SE', name_ar: 'السويد', name_en: 'Sweden', shipping_cost: 160, sort_order: 25 },
+    { code: 'DK', name_ar: 'الدنمارك', name_en: 'Denmark', shipping_cost: 155, sort_order: 26 },
+    { code: 'FI', name_ar: 'فنلندا', name_en: 'Finland', shipping_cost: 165, sort_order: 27 },
+    { code: 'NO', name_ar: 'النرويج', name_en: 'Norway', shipping_cost: 170, sort_order: 28 },
+    { code: 'IE', name_ar: 'أيرلندا', name_en: 'Ireland', shipping_cost: 155, sort_order: 29 },
+    { code: 'LU', name_ar: 'لوكسمبورغ', name_en: 'Luxembourg', shipping_cost: 150, sort_order: 30 },
+    { code: 'PL', name_ar: 'بولندا', name_en: 'Poland', shipping_cost: 155, sort_order: 31 },
+    { code: 'GR', name_ar: 'اليونان', name_en: 'Greece', shipping_cost: 150, sort_order: 32 },
+    { code: 'CZ', name_ar: 'التشيك', name_en: 'Czechia', shipping_cost: 155, sort_order: 33 },
+    { code: 'HU', name_ar: 'المجر', name_en: 'Hungary', shipping_cost: 155, sort_order: 34 },
+    { code: 'RO', name_ar: 'رومانيا', name_en: 'Romania', shipping_cost: 160, sort_order: 35 },
+    { code: 'BG', name_ar: 'بلغاريا', name_en: 'Bulgaria', shipping_cost: 160, sort_order: 36 },
+    { code: 'HR', name_ar: 'كرواتيا', name_en: 'Croatia', shipping_cost: 155, sort_order: 37 },
+    { code: 'SK', name_ar: 'سلوفاكيا', name_en: 'Slovakia', shipping_cost: 155, sort_order: 38 },
+    { code: 'SI', name_ar: 'سلوفينيا', name_en: 'Slovenia', shipping_cost: 155, sort_order: 39 },
+    { code: 'EE', name_ar: 'إستونيا', name_en: 'Estonia', shipping_cost: 165, sort_order: 40 },
+    { code: 'LV', name_ar: 'لاتفيا', name_en: 'Latvia', shipping_cost: 165, sort_order: 41 },
+    { code: 'LT', name_ar: 'ليتوانيا', name_en: 'Lithuania', shipping_cost: 165, sort_order: 42 },
+    { code: 'MT', name_ar: 'مالطا', name_en: 'Malta', shipping_cost: 155, sort_order: 43 },
+    { code: 'CY', name_ar: 'قبرص', name_en: 'Cyprus', shipping_cost: 155, sort_order: 44 },
+    { code: 'TR', name_ar: 'تركيا', name_en: 'Turkey', shipping_cost: 135, sort_order: 45 },
+    // آسيا وأوقيانوسيا
+    { code: 'AU', name_ar: 'أستراليا', name_en: 'Australia', shipping_cost: 220, sort_order: 46 },
+    { code: 'JP', name_ar: 'اليابان', name_en: 'Japan', shipping_cost: 210, sort_order: 47 },
+    { code: 'SG', name_ar: 'سنغافورة', name_en: 'Singapore', shipping_cost: 200, sort_order: 48 },
+    { code: 'MY', name_ar: 'ماليزيا', name_en: 'Malaysia', shipping_cost: 200, sort_order: 49 },
   ];
 
   const insertCountry = db.prepare(`
-    INSERT INTO countries (code, name_ar, name_en, shipping_cost, active, sort_order)
+    INSERT OR IGNORE INTO countries (code, name_ar, name_en, shipping_cost, active, sort_order)
     VALUES (?, ?, ?, ?, 1, ?)
   `);
   for (const c of initialCountries) {
